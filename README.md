@@ -56,6 +56,21 @@ Run API tests from `backend/`:
 - Before production use, ensure the initial Supabase schema and the three incremental migrations in `supabase/migrations/` have been applied in timestamp order. Migrations are not run by the Vercel build.
 - After configuration, verify `https://<backend-project>.vercel.app/health` and the API docs at `/docs`. The health response reports configuration presence, not live database connectivity.
 - GitHub Actions runs frontend lint/build, backend tests, and PostgreSQL migration syntax validation on pushes and pull requests. Live Supabase connectivity still requires project configuration.
+## Safe local-to-production workflow
+
+1. Keep the frontend running with `npm.cmd run dev`; Vite hot module replacement updates the local browser from saved files.
+2. Run `npm.cmd run validate` before publishing. This executes lint, the Node test suite, and the production build.
+3. Publish only an approved frontend file set with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\publish-approved.ps1 `
+  -Files @('src/App.css','src/components/GameIcon.css','src/pages/PlatformPages.css') `
+  -CommitMessage 'Fix game cards and artwork layout'
+```
+
+The script validates the project, stages only the supplied paths, prints the exact staged files and complete staged diff, and stops unless you type `APPROVE`. It refuses backend, Supabase, authentication/API, Owner Admin, and environment-file paths. After approval it commits once, pushes `origin main`, and verifies the remote main reference.
+
+The production branch is `main`. GitHub Actions validates pushes and pull requests. Vercel production deployments should be configured to use the repository root, `npm run build`, `dist`, the `main` branch, and the existing root `vercel.json`. Vercel can publish preview deployments for non-production branches when repository integration is enabled. Do not add secrets to Git files or the frontend bundle; configure public frontend values only in Vercel environment settings.
 
 ## Validate
 
