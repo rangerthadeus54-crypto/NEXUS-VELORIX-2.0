@@ -1861,3 +1861,342 @@
     font-size: 11px;
   }
 }
+
+.skip-link {
+  position: fixed;
+  z-index: 50;
+  top: 10px;
+  left: 10px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  color: #100d18;
+  background: #d3c4ff;
+  font-weight: 800;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  border-color: var(--surface-border);
+  background: rgba(9, 10, 17, 0.97);
+}
+
+.primary-navigation a {
+  position: relative;
+  font-size: 12px;
+}
+
+.primary-navigation a.active::after {
+  position: absolute;
+  right: 0;
+  bottom: -12px;
+  left: 0;
+  height: 2px;
+  background: #ae92ff;
+  content: '';
+}
+
+.header-cta,
+.button {
+  border-radius: 6px;
+}
+
+.header-cta {
+  min-height: 42px;
+  font-size: 11px;
+}
+
+.button {
+  font-size: 12px;
+  transition: transform 200ms var(--ease-out), background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.button-primary {
+  box-shadow: 0 8px 26px rgba(127, 91, 222, 0.2);
+}
+
+.button:not(:disabled):active {
+  transform: translateY(0) scale(0.98);
+}
+
+.button:disabled {
+  transform: none;
+}
+
+.hero-section {
+  min-height: clamp(570px, 57vw, 720px);
+}
+
+.hero-backdrop::after {
+  background:
+    radial-gradient(ellipse at 73% 36%, rgba(128, 83, 242, 0.22), transparent 40%),
+    radial-gradient(ellipse at 20% 95%, rgba(53, 117, 196, 0.1), transparent 42%),
+    linear-gradient(90deg, transparent 70%, rgba(8, 9, 13, 0.32));
+}
+
+.hero-kicker,
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+}
+
+.hero-description {
+  max-width: 500px;
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.75;
+}
+
+.hero-social-proof p,
+.hero-social-proof p strong {
+  font-size: 11px;
+}
+
+.section-description,
+.community-copy > p:not(.eyebrow),
+.leaderboard-description {
+  color: #aaa8b6;
+  font-size: 13px;
+}
+
+.text-link {
+  font-size: 11px;
+}
+
+.sample-tag {
+  border-radius: 4px;
+  font-size: 9px;
+}
+
+.game-card,
+.community-list,
+.tournament-panel,
+.leaderboard-card,
+.news-card,
+.news-callout {
+  border-color: var(--surface-border);
+  border-radius: 10px;
+  box-shadow: var(--surface-shadow);
+}
+
+.game-card {
+  transition: transform 240ms var(--ease-out), border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.game-card:focus-visible,
+.game-card:hover {
+  border-color: rgba(190, 164, 255, 0.6);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
+}
+
+.game-category,
+.game-card-bottom,
+.community-info > span,
+.tournament-name > span,
+.tournament-prize > span,
+.leaderboard-footnote,
+.tournament-footnote {
+  font-size: 10px;
+}
+
+.community-info strong,
+.tournament-name strong,
+.player-name strong {
+  font-size: 12px;
+}
+
+.tournament-footnote a,
+.leaderboard-footnote a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 4px;
+  color: #d4c6ff;
+  font-weight: 700;
+}
+
+.home-reveal.is-revealed {
+  animation: rise-in 550ms var(--ease-out) both;
+}
+
+.route-main {
+  animation: route-fade-in 550ms var(--ease-out);
+}
+
+@keyframes route-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.page-loading {
+  width: min(720px, calc(100% - var(--content-gutter) - var(--content-gutter)));
+  margin: 0 auto;
+  padding: 64px 0;
+  color: #c9c4d6;
+  font-size: 14px;
+}
+
+.page-loading-skeleton {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.page-loading-skeleton i {
+  height: 72px;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background: linear-gradient(100deg, #12131d 25%, #222030 50%, #12131d 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.8s linear infinite;
+}
+
+.page-loading-skeleton i:first-child {
+  width: 65%;
+  height: 34px;
+}
+
+@keyframes skeleton-shimmer {
+  to { background-position: -200% 0; }
+}
+
+@media (hover: hover) {
+  .game-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 1050px) {
+  .header-inner {
+    height: 70px;
+    flex-wrap: nowrap;
+  }
+
+  .menu-toggle {
+    display: flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    order: 3;
+    border: 1px solid var(--surface-border);
+    border-radius: 6px;
+    color: #e2d9ff;
+    cursor: pointer;
+  }
+
+  .header-cta {
+    margin-right: 10px;
+    margin-left: auto;
+  }
+
+  .primary-navigation {
+    position: absolute;
+    top: 69px;
+    right: 0;
+    left: 0;
+    display: none;
+    max-height: calc(100vh - 70px);
+    align-items: stretch;
+    gap: 0;
+    overflow-y: auto;
+    margin: 0;
+    padding: 12px var(--content-gutter) 18px;
+    border-bottom: 1px solid var(--surface-border);
+    background: #0c0d16;
+    box-shadow: var(--surface-shadow);
+  }
+
+  .primary-navigation.is-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .primary-navigation a {
+    min-height: 44px;
+    padding: 13px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 13px;
+  }
+
+  .primary-navigation a.active::after {
+    inset: 8px auto 8px -8px;
+    width: 2px;
+    height: auto;
+  }
+
+  .primary-navigation .nav-signout {
+    min-height: 44px;
+    margin-top: 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-section {
+    min-height: 540px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .section-heading {
+    flex-wrap: wrap;
+  }
+
+  .section-heading .text-link {
+    margin-top: 0;
+    font-size: 11px;
+  }
+
+  .game-card-content > strong {
+    font-size: 14px;
+  }
+
+  .footer-links a {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 390px) {
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-name strong {
+    font-size: 12px;
+  }
+
+  .header-cta {
+    gap: 4px;
+    margin-right: 6px;
+    padding-inline: 6px;
+    font-size: 10px;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+  }
+
+  .hero-actions .button {
+    min-height: 44px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:hover,
+  .game-card:hover,
+  .game-card:hover .game-icon--featured img {
+    transform: none;
+  }
+
+  .page-loading-skeleton i {
+    animation: none;
+  }
+}

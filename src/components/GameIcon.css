@@ -1,0 +1,60 @@
+.game-icon {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(160, 154, 213, 0.18);
+  border-radius: 6px;
+  background: linear-gradient(125deg, #171a2c, #27213c, #131727);
+}
+
+.game-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 180ms ease;
+}
+
+.game-icon.is-loading img {
+  opacity: 0;
+}
+
+.game-icon.is-loading {
+  background: linear-gradient(110deg, #151827 25%, #29263d 45%, #151827 65%);
+  background-size: 200% 100%;
+  animation: game-art-loading 1.6s ease-in-out infinite;
+}
+
+@keyframes game-art-loading {
+  to { background-position: -200% 0; }
+}
+
+.game-icon-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  color: #b7b7cc;
+  background: url('/game-artwork-fallback.svg') center / cover;
+  font-size: 9px;
+  text-align: center;
+}
+
+.game-icon--small {
+  width: 32px;
+  aspect-ratio: 1;
+  border-radius: 5px;
+}
+
+.game-icon--small .game-icon-fallback {
+  font-size: 0;
+}
+
+.game-icon--large {
+  width: min(42%, 260px);
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
